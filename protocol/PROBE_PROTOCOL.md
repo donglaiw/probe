@@ -123,7 +123,7 @@ handles a lever that needs code:
 | `none` (default) | research/diagnostic-only; coordinator does any analysis in-session. Levers that need code are blocked until the user opts in. |
 | `full-claude` | `scripts/probe-run-agent.sh claude "<prompt>" <out>` — one non-interactive Claude pass implements + self-checks. |
 | `full-codex` | `scripts/probe-run-agent.sh codex "<prompt>" <out>` — one non-interactive Codex pass. |
-| `ccc-duet` | invoke the `ccc` skill with the preregistration as `task.md` (planner/coder split, reviews, `.done` sentinels). Optional dependency. |
+| `ccc-duet` | invoke [`ccc-duet`](https://github.com/donglaiw/ccc-duet) with the preregistration as `task.md` (planner/coder split, reviews, `.done` sentinels). Optional dependency. |
 
 The implement prompt is built from the preregistration: the lever description is
 the task, the **kill_criterion is the acceptance check**, and the **cheap_gate is

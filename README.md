@@ -64,9 +64,10 @@ Trailing modifiers: `implement=<none|full-claude|full-codex|ccc-duet>` (default
 
 The **coordinator** runs in your current session — Claude or Codex. Delegated
 steps (implement, optional second-opinion review) run non-interactively through
-`scripts/probe-run-agent.sh` (`claude --print …` / `codex exec …`). `ccc-duet`
-is *one optional* implement backend, never a dependency: `probe` works fully with
-`none` (pure research) or `full-claude` / `full-codex` (single-pass build).
+`scripts/probe-run-agent.sh` (`claude --print …` / `codex exec …`).
+[`ccc-duet`](https://github.com/donglaiw/ccc-duet) is *one optional* implement
+backend, never a dependency: `probe` works fully with `none` (pure research) or
+`full-claude` / `full-codex` (single-pass build).
 
 ## Layout
 
