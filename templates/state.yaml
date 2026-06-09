@@ -1,0 +1,50 @@
+# <PROJECT> — machine-readable state of play (the probe objective function).
+#
+# This is the numbers an agent (or you) reads to answer "what is the most
+# valuable thing not yet tried." Prose lives in lessons/; this file is the
+# objective. Update it whenever a lever lands (see loop.md). Do NOT restate
+# lesson reasoning here — point at it.
+
+meta:
+  objective: <one line — the metric that defines success, e.g. "NERL on seed101">
+  metric_how: <how it's computed / where, e.g. "connectomics.metrics.nerl on the decoded seg">
+  surrogate: <the <1%-cost faithful proxy, e.g. "node-LUT scoring; reproduces 0.601431 exactly">
+  surrogate_invariants: <reference points the surrogate must reproduce, e.g. "cc066=0.601431, cc075=0.545">
+  baseline: <current best realized number>
+  ceiling: <best known oracle/upper bound, if any>
+  index: lessons/lessons.md
+
+# --- Tracks: the classes of problem. headroom = ceiling - current. -----------
+# status: open | solved | exhausted
+tracks:
+  <track_name>:
+    current: <realized number for this track>
+    ceiling: <oracle/upper bound>
+    headroom: <ceiling - current>
+    status: open
+    blocking_signal: <the one thing missing that would unlock this track>
+    open_levers:
+      - <lever_id>           # points at a lesson_<lever_id>.md (may not exist yet)
+    realizable: high | medium | low | unproven
+
+# --- In-flight bets (started, verdict pending). ------------------------------
+in_flight:
+  - id: <lever_id>
+    status: <e.g. running | trained_verdict_pending>
+
+# --- Realized GT-free / no-oracle results (what actually runs). --------------
+realized:
+  <lever_id>: <number>
+
+# --- Killed branches (do not re-propose without clearing an invariant). ------
+ruled_out:
+  - <lever_id>             # one-line reason lives in its lesson
+
+# --- Invariants: class-level kills. A lever that violates one scores 0. -------
+invariants:
+  - id: I1
+    rule: <e.g. "no realizer over a frozen label map beats baseline; the missing signal is image-level">
+    from: <lesson it came from>
+
+# Selection rule (loop.md): next = argmax over open_levers of
+#   headroom x P(realizable) / cost.
